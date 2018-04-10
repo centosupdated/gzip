@@ -1,7 +1,7 @@
 Summary: The GNU data compression program
 Name: gzip
 Version: 1.5
-Release: 9%{?dist}
+Release: 10%{?dist}
 # info pages are under GFDL license
 License: GPLv3+ and GFDL
 Group: Applications/File
@@ -15,6 +15,8 @@ Patch7: gzip-1.3.13-cve-2006-4337.patch
 Patch8: gzip-1.3.5-cve-2006-4337_len.patch
 Patch9: gzip-1.5-nonblock.patch
 Patch10: gzip-1.5-overwrite.patch
+Patch11: gzip-1.5-missing-grep-options-part1.patch
+Patch12: gzip-1.5-missing-grep-options-part2.patch
 # Fixed in upstream code.
 # http://thread.gmane.org/gmane.comp.gnu.gzip.bugs/378
 URL: http://www.gzip.org/
@@ -50,6 +52,8 @@ very commonly used data compression program.
 %patch8 -p1 -b .4337l
 %patch9 -p1 -b .nonblock
 %patch10 -p1 -b .overwrite
+%patch11 -p1 -b .options1
+%patch12 -p1 -b .options2
 
 %build
 export DEFS="NO_ASM"
@@ -90,6 +94,11 @@ fi
 %{_infodir}/gzip.info*
 
 %changelog
+* Mon Sep 11 2017 Jakub Martisko <jamartis@redhat.com> - 1.5-10
+- doc change: missing grep options are now mentioned in the zgrep 
+  man pages/help message
+  Resolves: #1437002
+
 * Tue Feb 28 2017 Petr Stodulka <pstodulk@redhat.com> - 1.5-9
 - fix zfoce
   Resolves: #1382054
