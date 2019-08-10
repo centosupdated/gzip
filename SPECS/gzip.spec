@@ -1,7 +1,7 @@
 Summary: The GNU data compression program
 Name: gzip
 Version: 1.9
-Release: 4%{?dist}
+Release: 4%{?dist}.0.1
 # info pages are under GFDL license
 License: GPLv3+ and GFDL
 Group: Applications/File
@@ -13,6 +13,8 @@ Source100: colorzgrep.csh
 Source101: colorzgrep.sh
 
 Patch1: gnulib.patch
+Patch9999: gzexe.patch
+
 # Fixed in upstream code.
 # http://thread.gmane.org/gmane.comp.gnu.gzip.bugs/378
 URL: http://www.gzip.org/
@@ -40,6 +42,8 @@ very commonly used data compression program.
 %prep
 %setup -q
 %patch1 -p1 -b .gnulib
+%patch9999 -p1 -b .gzexe
+
 cp %{SOURCE1} .
 
 %build
@@ -93,6 +97,9 @@ fi
 %{profiledir}/*
 
 %changelog
+* Sat Aug 10 2019 Pablo Greco <pgreco@centoproject.org> - 1.9-4.0.1
+- Fix gzexe
+
  * Tue Aug 07 2018 Jakub Martisko <jamartis@redhat.com> - 1.9-4
  - Fix FTBFS bug (gnulib problems)
  - more details: https://lists.gnu.org/r/bug-gnulib/2018-03/msg00000.html
