@@ -1,7 +1,7 @@
 Summary: The GNU data compression program
 Name: gzip
 Version: 1.9
-Release: 8%{?dist}
+Release: 9%{?dist}
 # info pages are under GFDL license
 License: GPLv3+ and GFDL
 Group: Applications/File
@@ -18,7 +18,9 @@ Patch3: ibm.patch
 # http://git.savannah.gnu.org/cgit/gzip.git/commit/?id=be0c5581e38332b2ffa8a4cf92076cfde02872b4
 Patch4: ibm2.patch
 # https://lists.gnu.org/archive/html/bug-gzip/2019-06/msg00000.html
-Patch5: ibm3.patch
+#Patch5: ibm3.patch
+# https://lists.gnu.org/archive/html/bug-gzip/2019-07/msg00000.html
+Patch6: ibm4.patch
 
 
 # Fixed in upstream code.
@@ -51,7 +53,8 @@ very commonly used data compression program.
 %patch2 -p1 -b .gzexe
 %patch3 -p1 -b .ibm
 %patch4 -p1 -b .ibm2
-%patch5 -p1 -b .ibm3
+#%patch5 -p1 -b .ibm3
+%patch6 -p1 -b .ibm4
 cp %{SOURCE1} .
 autoreconf
 
@@ -112,6 +115,10 @@ fi
 %{profiledir}/*
 
 %changelog
+* Mon Jul 15 2019 Jakub Martisko <jamartis@redhat.com> - 1.9-9
+- Another fix for the s390 patch
+  Related: 1730332
+
 * Mon May 06 2019 Jakub Martisko <jamartis@redhat.com> - 1.9-8
 - Apply fixes to the previous patch
   Resolves: 1659434
