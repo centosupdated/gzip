@@ -1,7 +1,7 @@
 Summary: The GNU data compression program
 Name: gzip
 Version: 1.9
-Release: 9%{?dist}
+Release: 11%{?dist}
 # info pages are under GFDL license
 License: GPLv3+ and GFDL
 Group: Applications/File
@@ -21,7 +21,7 @@ Patch4: ibm2.patch
 #Patch5: ibm3.patch
 # https://lists.gnu.org/archive/html/bug-gzip/2019-07/msg00000.html
 Patch6: ibm4.patch
-
+Patch7: dfltcc-segfault.patch
 
 # Fixed in upstream code.
 # http://thread.gmane.org/gmane.comp.gnu.gzip.bugs/378
@@ -55,6 +55,7 @@ very commonly used data compression program.
 %patch4 -p1 -b .ibm2
 #%patch5 -p1 -b .ibm3
 %patch6 -p1 -b .ibm4
+%patch7 -p1
 cp %{SOURCE1} .
 autoreconf
 
@@ -66,7 +67,8 @@ export CPP="%{__cpp}"
 export CXX="%{__cxx}"
 
 %ifarch s390x
-%configure --enable-dfltcc
+export CFLAGS="$RPM_OPT_FLAGS -DDFLTCC_LEVEL_MASK=0x7e"
+%configure --enable-dfltcc 
 %else
 %configure
 %endif
@@ -115,6 +117,14 @@ fi
 %{profiledir}/*
 
 %changelog
+* Thu Oct 22 2020 Jakub Martisko <jamartis@redhat.com> - 1.9-11
+- Enable HW optimizations for modes 1-6 on s390x
+  Resolves: 1847436
+
+* Thu Oct 22 2020 Jakub Martisko <jamartis@redhat.com> - 1.9-10
+- Fix a segfault on some s390x machines when compressing multiple files
+  Resolves: 1883204
+
 * Mon Jul 15 2019 Jakub Martisko <jamartis@redhat.com> - 1.9-9
 - Another fix for the s390 patch
   Related: 1730332
