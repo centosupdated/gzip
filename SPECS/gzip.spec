@@ -1,7 +1,7 @@
 Summary: The GNU data compression program
 Name: gzip
 Version: 1.5
-Release: 10%{?dist}
+Release: 11%{?dist}
 # info pages are under GFDL license
 License: GPLv3+ and GFDL
 Group: Applications/File
@@ -17,6 +17,9 @@ Patch9: gzip-1.5-nonblock.patch
 Patch10: gzip-1.5-overwrite.patch
 Patch11: gzip-1.5-missing-grep-options-part1.patch
 Patch12: gzip-1.5-missing-grep-options-part2.patch
+Patch13: cve-2022-1271-part1.patch
+Patch14: cve-2022-1271-part2.patch
+Patch15: cve-2022-1271-part3.patch
 # Fixed in upstream code.
 # http://thread.gmane.org/gmane.comp.gnu.gzip.bugs/378
 URL: http://www.gzip.org/
@@ -54,6 +57,9 @@ very commonly used data compression program.
 %patch10 -p1 -b .overwrite
 %patch11 -p1 -b .options1
 %patch12 -p1 -b .options2
+%patch13 -p1 
+%patch14 -p1
+%patch15 -p1
 
 %build
 export DEFS="NO_ASM"
@@ -94,6 +100,10 @@ fi
 %{_infodir}/gzip.info*
 
 %changelog
+* Tue Apr 19 2022 Jakub Martisko <jamartis@redhat.com> - 1.5-11
+- fix an arbitrary-file-write vulnerability in zgrep
+Resolves: CVE-2022-1271
+
 * Mon Sep 11 2017 Jakub Martisko <jamartis@redhat.com> - 1.5-10
 - doc change: missing grep options are now mentioned in the zgrep 
   man pages/help message
