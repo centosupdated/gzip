@@ -1,7 +1,7 @@
 Summary: The GNU data compression program
 Name: gzip
-Version: 1.10
-Release: 8%{?dist}
+Version: 1.12
+Release: 1%{?dist}
 # info pages are under GFDL license
 License: GPLv3+ and GFDL
 Source0: http://ftp.gnu.org/gnu/gzip/gzip-%{version}.tar.xz
@@ -13,11 +13,6 @@ Source101: colorzgrep.sh
 
 Patch1: gnulib.patch
 Patch2: gzexe.patch
-Patch3: ibm.patch
-Patch4: ibm2.patch
-Patch5: ibm4.patch
-Patch6: dfltcc-segfault.patch
-Patch7: ibm5.patch
 
 # Fixed in upstream code.
 # http://thread.gmane.org/gmane.comp.gnu.gzip.bugs/378
@@ -47,11 +42,6 @@ very commonly used data compression program.
 %setup -q
 #%patch1 -p1 -b .gnulib
 %patch2 -p1 -b .gzexe
-%patch3 -p1 
-%patch4 -p1 
-%patch5 -p1 
-%patch6 -p1 
-%patch7 -p1 
 cp %{SOURCE1} .
 autoreconf
 
@@ -100,6 +90,12 @@ install -p -m 644 %{SOURCE101} %{buildroot}%{profiledir}
 %{profiledir}/*
 
 %changelog
+* Fri Apr 22 2022 Jakub Martisko <jamartis@redhat.com> - 1.12-1
+- Rebase to gzip 1.12
+- Resolves an arbitrary-file-write vulnerability in zgrep
+  Resolves: rhbz#2073343
+  Resolves: rhbz#1870675
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.10-8
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
